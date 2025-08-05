@@ -1,0 +1,781 @@
+/* ===== RESPONSIVE DESIGN CSS ===== */
+
+/* Mobile-first approach - Base styles for mobile */
+* {
+    box-sizing: border-box;
+}
+
+/* ===== NAVIGATION RESPONSIVE ===== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: #fff;
+    border-bottom: 1px solid #e0e0e0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1rem;
+    height: 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    color: #333;
+    font-size: 1.1rem;
+}
+
+.nav-logo i {
+    margin-right: 0.5rem;
+    color: #667eea;
+    font-size: 1.3rem;
+}
+
+/* Custom Mobile Toggle - Always visible on mobile */
+.custom-mobile-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+}
+
+.custom-mobile-toggle:hover {
+    background-color: #f5f5f5;
+}
+
+.toggle-lines {
+    width: 24px;
+    height: 18px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.toggle-line {
+    width: 100%;
+    height: 2px;
+    background-color: #333;
+    border-radius: 1px;
+    transition: all 0.3s ease;
+    transform-origin: center;
+}
+
+/* Animation for mobile toggle when active */
+.custom-mobile-toggle.active .toggle-line:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.custom-mobile-toggle.active .toggle-line:nth-child(2) {
+    opacity: 0;
+}
+
+.custom-mobile-toggle.active .toggle-line:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -6px);
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.welcome-text {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.webhook-status {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.webhook-status.success {
+    background: #d4edda;
+    color: #155724;
+}
+
+.webhook-status.error {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* ===== SIDEBAR RESPONSIVE ===== */
+.main-container {
+    display: flex;
+    margin-top: 60px;
+    min-height: calc(100vh - 60px);
+}
+
+.sidebar {
+    width: 280px;
+    background: #fff;
+    border-right: 1px solid #e0e0e0;
+    position: fixed;
+    left: 0;
+    top: 60px;
+    height: calc(100vh - 60px);
+    overflow-y: auto;
+    transition: transform 0.3s ease;
+    z-index: 900;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-menu {
+    flex: 1;
+    padding: 1rem 0;
+}
+
+.menu-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem 1.5rem;
+    text-decoration: none;
+    color: #333;
+    border-bottom: 1px solid #f5f5f5;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.menu-item:hover {
+    background: #f8f9ff;
+    color: #667eea;
+}
+
+.menu-item.active {
+    background: #667eea;
+    color: white;
+    border-left: 4px solid #4c63d2;
+}
+
+.menu-item i {
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+}
+
+.menu-item span {
+    font-weight: 500;
+    margin-bottom: 0.2rem;
+}
+
+.menu-item small {
+    font-size: 0.75rem;
+    opacity: 0.8;
+}
+
+.sidebar-footer {
+    padding: 1rem;
+    border-top: 1px solid #e0e0e0;
+    background: #f8f9fa;
+}
+
+/* Mobile Overlay */
+.mobile-overlay {
+    display: none;
+    position: fixed;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 60px);
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 850;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.mobile-overlay.active {
+    display: block;
+    opacity: 1;
+}
+
+/* ===== MAIN CONTENT RESPONSIVE ===== */
+.content {
+    flex: 1;
+    margin-left: 280px;
+    padding: 2rem;
+    background: #f8f9fa;
+    min-height: calc(100vh - 60px);
+    transition: margin-left 0.3s ease;
+}
+
+.content-section {
+    display: none;
+}
+
+.content-section.active {
+    display: block;
+}
+
+.section-header {
+    margin-bottom: 2rem;
+}
+
+.section-header h1 {
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.section-header p {
+    color: #666;
+    font-size: 1rem;
+}
+
+/* ===== GENERATOR CARD RESPONSIVE ===== */
+.generator-card {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    margin-bottom: 2rem;
+}
+
+.input-section {
+    margin-bottom: 2rem;
+}
+
+.input-section label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.input-section textarea {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    resize: vertical;
+    transition: border-color 0.2s ease;
+}
+
+.input-section textarea:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.generate-btn {
+    width: 100%;
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    margin-top: 1rem;
+}
+
+.generate-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+}
+
+/* ===== PLATFORM GRID RESPONSIVE ===== */
+.platform-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.platform-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 2px solid #f0f0f0;
+    transition: all 0.2s ease;
+}
+
+.platform-card:hover {
+    border-color: #667eea;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.platform-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.platform-card.linkedin .platform-header {
+    color: #0077b5;
+}
+
+.platform-card.twitter .platform-header {
+    color: #1da1f2;
+}
+
+.platform-card.facebook .platform-header {
+    color: #1877f2;
+}
+
+.copy-btn {
+    width: 100%;
+    padding: 0.7rem;
+    background: #f8f9fa;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 1rem;
+}
+
+.copy-btn:hover {
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+}
+
+/* ===== HISTORY RESPONSIVE ===== */
+.history-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.history-item {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid #e0e0e0;
+    transition: all 0.2s ease;
+}
+
+.history-item:hover {
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.history-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.history-actions button {
+    padding: 0.4rem 0.8rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s ease;
+}
+
+.btn-reuse {
+    background: #28a745;
+    color: white;
+}
+
+.btn-info {
+    background: #17a2b8;
+    color: white;
+}
+
+.btn-delete {
+    background: #dc3545;
+    color: white;
+}
+
+/* ===== SETTINGS RESPONSIVE ===== */
+.settings-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+.settings-card {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    border: 1px solid #e0e0e0;
+}
+
+.settings-card h3 {
+    margin-bottom: 1.5rem;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #f5f5f5;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.setting-item:last-child {
+    border-bottom: none;
+}
+
+.setting-item label {
+    font-weight: 600;
+    color: #333;
+    min-width: 120px;
+}
+
+.setting-item span {
+    color: #666;
+    text-align: right;
+    flex: 1;
+    min-width: 0;
+    word-break: break-word;
+}
+
+/* ===== TABLET RESPONSIVE (768px and up) ===== */
+@media (min-width: 768px) {
+    .platform-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .settings-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .history-header {
+        flex-wrap: nowrap;
+    }
+    
+    .history-actions {
+        flex-wrap: nowrap;
+    }
+    
+    .setting-item {
+        flex-wrap: nowrap;
+    }
+}
+
+/* ===== DESKTOP RESPONSIVE (1024px and up) ===== */
+@media (min-width: 1024px) {
+    .platform-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .content {
+        padding: 3rem;
+    }
+    
+    .generator-card {
+        padding: 3rem;
+    }
+    
+    .section-header h1 {
+        font-size: 2.5rem;
+    }
+}
+
+/* ===== MOBILE RESPONSIVE (767px and below) ===== */
+@media (max-width: 767px) {
+    /* Show mobile toggle button */
+    .custom-mobile-toggle {
+        display: flex;
+    }
+    
+    /* Hide desktop nav menu on mobile */
+    .nav-menu {
+        display: none;
+    }
+    
+    /* Sidebar mobile behavior */
+    .sidebar {
+        transform: translateX(-100%);
+        width: 85%;
+        max-width: 320px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+    
+    .sidebar.active {
+        transform: translateX(0);
+    }
+    
+    /* Content full width on mobile */
+    .content {
+        margin-left: 0;
+        padding: 1rem;
+    }
+    
+    /* Adjust main container */
+    .main-container {
+        margin-top: 60px;
+    }
+    
+    /* Generator card mobile */
+    .generator-card {
+        padding: 1.5rem;
+        margin: 0 0 1rem 0;
+        border-radius: 8px;
+    }
+    
+    /* Platform grid mobile */
+    .platform-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .platform-card {
+        padding: 1rem;
+    }
+    
+    /* History mobile */
+    .history-item {
+        padding: 1rem;
+        margin: 0 0 1rem 0;
+    }
+    
+    .history-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    .history-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+    
+    .history-actions button {
+        flex: 1;
+        min-width: 70px;
+    }
+    
+    /* Settings mobile */
+    .settings-container {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .settings-card {
+        padding: 1.5rem;
+    }
+    
+    .setting-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.3rem;
+    }
+    
+    .setting-item label {
+        min-width: auto;
+        margin-bottom: 0.2rem;
+    }
+    
+    .setting-item span {
+        text-align: left;
+        width: 100%;
+    }
+    
+    /* Section headers mobile */
+    .section-header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .section-header {
+        margin-bottom: 1.5rem;
+    }
+    
+    /* Input section mobile */
+    .input-section textarea {
+        min-height: 120px;
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+    
+    /* Navigation logo mobile */
+    .nav-logo span {
+        display: none;
+    }
+    
+    .nav-logo {
+        font-size: 1.5rem;
+    }
+}
+
+/* ===== SMALL MOBILE (480px and below) ===== */
+@media (max-width: 480px) {
+    .nav-container {
+        padding: 0 0.5rem;
+    }
+    
+    .content {
+        padding: 0.5rem;
+    }
+    
+    .generator-card {
+        padding: 1rem;
+    }
+    
+    .platform-card {
+        padding: 0.8rem;
+    }
+    
+    .settings-card {
+        padding: 1rem;
+    }
+    
+    .history-item {
+        padding: 0.8rem;
+    }
+    
+    .sidebar {
+        width: 100%;
+        max-width: none;
+    }
+    
+    .history-actions button {
+        padding: 0.3rem 0.5rem;
+        font-size: 0.7rem;
+    }
+    
+    .section-header h1 {
+        font-size: 1.3rem;
+    }
+}
+
+/* ===== ACCESSIBILITY & FOCUS STATES ===== */
+.custom-mobile-toggle:focus,
+.menu-item:focus,
+.generate-btn:focus,
+.copy-btn:focus {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+}
+
+/* ===== LOADING STATES ===== */
+.loader {
+    text-align: center;
+    padding: 2rem;
+    color: #667eea;
+}
+
+.loader i {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ===== ANIMATION CLASSES ===== */
+.fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.slide-in {
+    animation: slideIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* ===== TOAST NOTIFICATIONS ===== */
+.toast {
+    position: fixed;
+    top: 80px;
+    right: 1rem;
+    background: #333;
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    z-index: 9999;
+    max-width: 300px;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: all 0.3s ease;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.toast.success {
+    background: #28a745;
+}
+
+.toast.error {
+    background: #dc3545;
+}
+
+.toast.info {
+    background: #17a2b8;
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    .navbar,
+    .sidebar,
+    .mobile-overlay,
+    .custom-mobile-toggle,
+    .generate-btn,
+    .copy-btn,
+    .history-actions {
+        display: none !important;
+    }
+    
+    .content {
+        margin-left: 0 !important;
+        padding: 0 !important;
+    }
+    
+    .main-container {
+        margin-top: 0 !important;
+    }
+}
